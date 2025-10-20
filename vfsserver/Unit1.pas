@@ -7,23 +7,23 @@ uses
   Dialogs, StdCtrls;
 
 type
-  TVFSServerForm = class(TForm)
+  TMainForm = class(TForm)
     mmo1: TMemo;
     procedure WMCopyData(var msg: TWMCopyData); message WM_COPYDATA;
-  private
+  private:
     { Private declarations }
-  public
+  public:
     { Public declarations }
   end;
 
 var
-  VFSServerForm: TVFSServerForm;
+  MainForm: TMainForm;
 
 implementation
 
 {$R *.dfm}
 
-procedure TVFSServerForm.WMCopyData(var msg: TWMCopyData);
+procedure TMainForm.WMCopyData(var msg: TWMCopyData);
 var
   filePathLen, fileSize, pktNum: Integer;
   filePath: array[0..MAX_PATH] of Char;
@@ -31,7 +31,7 @@ var
   fileStream: TFileStream;
 
 begin
-  if msg.CopyDataStruct.dwData = $DEADBEEF then
+  if msg.CopyDataStruct.dwData = $C0DEBEEF then
   begin
     buffer := TMemoryStream.Create;
     ZeroMemory(@filePath, SizeOf(filePath));
@@ -60,14 +60,14 @@ begin
         //mmo1.Lines.Add('Size: ' + IntToStr(fileSize));
         mmo1.Lines.Add('');
       end;
-      msg.Result := 20586;
+      msg.Result := 1337;
     end
     else
     begin
       mmo1.Lines.Add(filePath);
       mmo1.Lines.Add('Invalid file path!, Skipping...');
       mmo1.Lines.Add('');
-      msg.Result := 9999;
+      msg.Result := -1;
     end;
     buffer.Free;
   end;

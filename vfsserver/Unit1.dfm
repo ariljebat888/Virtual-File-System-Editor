@@ -1,10 +1,10 @@
-object VFSServerForm: TVFSServerForm
+object MainForm: TMainForm
   Left = 774
   Top = 406
   Width = 487
   Height = 321
   BorderIcons = [biSystemMenu, biMinimize]
-  Caption = 'VFS Server'
+  Caption = 'Main Server'
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
